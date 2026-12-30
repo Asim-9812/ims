@@ -1,0 +1,117 @@
+name: ims
+description: "A scalable Clean Architecture Flutter application."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # State Management & Injection
+  flutter_riverpod: ^2.6.1
+
+  # Network & API
+  dio: ^5.12.0
+
+  # Router
+  go_router: ^14.8.1
+
+  # Localization & Utils
+  intl: ^0.20.3
+
+  # Local Storage & Persistence
+  hive_flutter: ^1.1.0
+  flutter_secure_storage: ^9.2.4
+  connectivity_plus: ^6.1.5
+  shared_preferences: ^2.5.6
+
+  # Model Generation & Annotations
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
+
+  # UI Tools, Animations & Loading Indicators
+  device_preview_plus: ^1.2.0
+  animate_do: ^3.3.4
+  loading_indicator: ^4.0.2
+  pdf: ^3.14.0
+  printing: ^5.16.0
+  cached_network_image: ^3.4.1
+
+  # Utility Packages
+  path_provider: ^2.1.7
+  url_launcher: ^6.3.3
+  package_info_plus: ^8.3.1
+  device_info_plus: ^11.5.0
+  file_picker: ^8.3.7
+  share_plus: ^10.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+  # Code Generation
+  build_runner: ^2.5.4
+  freezed: ^2.5.8
+  json_serializable: ^6.9.5
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/images/logo/
+
+  fonts:
+    - family: Archivo
+      fonts:
+        - asset: assets/fonts/Archivo/Archivo-Thin.ttf
+          weight: 100
+        - asset: assets/fonts/Archivo/Archivo-ThinItalic.ttf
+          weight: 100
+          style: italic
+        - asset: assets/fonts/Archivo/Archivo-ExtraLight.ttf
+          weight: 200
+        - asset: assets/fonts/Archivo/Archivo-ExtraLightItalic.ttf
+          weight: 200
+          style: italic
+        - asset: assets/fonts/Archivo/Archivo-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Archivo/Archivo-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: assets/fonts/Archivo/Archivo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Archivo/Archivo-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/Archivo/Archivo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Archivo/Archivo-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/fonts/Archivo/Archivo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Archivo/Archivo-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/Archivo/Archivo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Archivo/Archivo-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: assets/fonts/Archivo/Archivo-ExtraBold.ttf
+          weight: 800
+        - asset: assets/fonts/Archivo/Archivo-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: assets/fonts/Archivo/Archivo-Black.ttf
+          weight: 900
+        - asset: assets/fonts/Archivo/Archivo-BlackItalic.ttf
+          weight: 900
+          style: italic
