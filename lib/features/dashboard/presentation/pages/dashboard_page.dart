@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
+import '../../../../core/managers/asset_manager.dart';
 import '../../../../core/managers/color_manager.dart';
 import '../../../../core/managers/dimension_manager.dart';
 import '../../../../core/managers/radius_manager.dart';
@@ -26,11 +27,34 @@ class _DashboardPageState extends State<DashboardPage> {
   ];
 
   final List<_NavItem> _navItems = const [
-    _NavItem(icon: Icons.home_rounded, label: 'Home'),
-    _NavItem(icon: Icons.inventory_2_rounded, label: 'Inventory'),
-    _NavItem(icon: Icons.bar_chart_rounded, label: 'Reports'),
-    _NavItem(icon: Icons.point_of_sale_rounded, label: 'POS'),
-    _NavItem(icon: Icons.settings_rounded, label: 'Settings'),
+    _NavItem(
+      unselectedAsset: '${AssetManager.imagesPath}/nav-assets/dashboard.png',
+      selectedAsset:
+          '${AssetManager.imagesPath}/nav-assets/dashboard-selected.png',
+      label: 'Home',
+    ),
+    _NavItem(
+      unselectedAsset: '${AssetManager.imagesPath}/nav-assets/products.png',
+      selectedAsset:
+          '${AssetManager.imagesPath}/nav-assets/products-selected.png',
+      label: 'Inventory',
+    ),
+    _NavItem(
+      unselectedAsset: '${AssetManager.imagesPath}/nav-assets/reports.png',
+      selectedAsset:
+          '${AssetManager.imagesPath}/nav-assets/reports-selected.png',
+      label: 'Reports',
+    ),
+    _NavItem(
+      unselectedAsset: '${AssetManager.imagesPath}/nav-assets/pos.png',
+      selectedAsset: '${AssetManager.imagesPath}/nav-assets/pos-selected.png',
+      label: 'POS',
+    ),
+    _NavItem(
+      unselectedAsset: '${AssetManager.imagesPath}/nav-assets/more.png',
+      selectedAsset: '${AssetManager.imagesPath}/nav-assets/more-selected.png',
+      label: 'Settings',
+    ),
   ];
 
   @override
@@ -40,9 +64,7 @@ class _DashboardPageState extends State<DashboardPage> {
       appBar: AppBar(
         title: Text(
           _getAppBarTitle(_currentIndex),
-          style: TypographyManager.getHeadlineMedium(
-            color: ColorManager.black,
-          ),
+          style: TypographyManager.getHeadlineMedium(color: ColorManager.black),
         ),
         backgroundColor: ColorManager.surfaceLight,
         elevation: 0,
@@ -56,9 +78,7 @@ class _DashboardPageState extends State<DashboardPage> {
           SpacingManager.lg,
         ),
         padding: const EdgeInsets.all(SpacingManager.xs),
-        decoration: const BoxDecoration(
-          color: ColorManager.transparent,
-        ),
+        decoration: const BoxDecoration(color: ColorManager.transparent),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: List.generate(_navItems.length, (index) {
@@ -69,10 +89,7 @@ class _DashboardPageState extends State<DashboardPage> {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
                 curve: Curves.easeInOut,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: SpacingManager.md,
-                  vertical: SpacingManager.sm,
-                ),
+                padding: const EdgeInsets.all(SpacingManager.md),
                 decoration: BoxDecoration(
                   color: isSelected ? ColorManager.black : ColorManager.white,
                   borderRadius: RadiusManager.borderRounded,
@@ -87,30 +104,13 @@ class _DashboardPageState extends State<DashboardPage> {
                       : null,
                   border: isSelected
                       ? null
-                      : Border.all(
-                          color: ColorManager.borderLight,
-                          width: 1.0,
-                        ),
+                      : Border.all(color: ColorManager.borderLight, width: 1.0),
                 ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      item.icon,
-                      size: DimensionManager.iconMedium,
-                      color:
-                          isSelected ? ColorManager.white : ColorManager.black,
-                    ),
-                    if (isSelected) ...[
-                      const SizedBox(width: SpacingManager.xs),
-                      Text(
-                        item.label,
-                        style: TypographyManager.getLabelMedium(
-                          color: ColorManager.white,
-                        ),
-                      ),
-                    ],
-                  ],
+                child: Image.asset(
+                  isSelected ? item.selectedAsset : item.unselectedAsset,
+                  width: DimensionManager.iconMedium,
+                  height: DimensionManager.iconMedium,
+                  fit: BoxFit.contain,
                 ),
               ),
             );
@@ -139,10 +139,15 @@ class _DashboardPageState extends State<DashboardPage> {
 }
 
 class _NavItem {
-  final IconData icon;
+  final String unselectedAsset;
+  final String selectedAsset;
   final String label;
 
-  const _NavItem({required this.icon, required this.label});
+  const _NavItem({
+    required this.unselectedAsset,
+    required this.selectedAsset,
+    required this.label,
+  });
 }
 
 class _HomeScreen extends StatelessWidget {
@@ -259,9 +264,7 @@ class _PlaceholderScreen extends StatelessWidget {
           const SizedBox(height: SpacingManager.sm),
           Text(
             'This module is ready for implementation.',
-            style: TypographyManager.getBodyMedium(
-              color: ColorManager.grey,
-            ),
+            style: TypographyManager.getBodyMedium(color: ColorManager.grey),
           ),
         ],
       ),
