@@ -47,7 +47,12 @@ abstract class AppToast {
         duration: type == ToastType.error
             ? DurationManager.toastDurationLong
             : DurationManager.toastDurationShort,
-        margin: const EdgeInsets.all(SpacingManager.lg),
+        margin: const EdgeInsets.fromLTRB(
+          SpacingManager.lg,
+          SpacingManager.lg,
+          SpacingManager.lg,
+          90.0, // Ensures ample clearance above floating bottom nav bars
+        ),
         padding: EdgeInsets.zero,
         content: Container(
           padding: const EdgeInsets.symmetric(
