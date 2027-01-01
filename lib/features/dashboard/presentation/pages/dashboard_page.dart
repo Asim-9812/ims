@@ -69,58 +69,83 @@ class _DashboardPageState extends State<DashboardPage> {
         backgroundColor: ColorManager.surfaceLight,
         elevation: 0,
       ),
-      body: _screens[_currentIndex],
-      bottomNavigationBar: Container(
-        margin: const EdgeInsets.fromLTRB(
-          SpacingManager.lg,
-          0,
-          SpacingManager.lg,
-          SpacingManager.lg,
-        ),
-        padding: const EdgeInsets.all(SpacingManager.xs),
-        decoration: const BoxDecoration(color: ColorManager.transparent),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: List.generate(_navItems.length, (index) {
-            final isSelected = _currentIndex == index;
-            final item = _navItems[index];
-            return GestureDetector(
-              onTap: () => setState(() => _currentIndex = index),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeInOut,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16.0,
-                  vertical: 10.0,
-                ),
-                decoration: BoxDecoration(
-                  color: isSelected ? ColorManager.black : ColorManager.white,
-                  borderRadius: BorderRadius.circular(14),
-                  boxShadow: isSelected
-                      ? [
-                          BoxShadow(
-                            color: ColorManager.black.withValues(alpha: 0.15),
-                            blurRadius: 8.0,
-                            offset: const Offset(0, 4),
-                          ),
-                        ]
-                      : null,
-                  border: isSelected
-                      ? null
-                      : Border.all(color: ColorManager.borderLight, width: 1.0),
-                ),
-                child: Center(
-                  child: Image.asset(
-                    isSelected ? item.selectedAsset : item.unselectedAsset,
-                    width: 20.0,
-                    height: 20.0,
-                    fit: BoxFit.contain,
-                  ),
-                ),
+      body: Stack(
+        children: [
+          // Screen body with bottom padding to avoid overlap with floating nav bar
+          Positioned.fill(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 90.0),
+              child: _screens[_currentIndex],
+            ),
+          ),
+          // Floating Bottom Navigation Bar (rendered as overlay stack to prevent Scaffold SnackBar assertions)
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Container(
+              margin: const EdgeInsets.fromLTRB(
+                SpacingManager.lg,
+                0,
+                SpacingManager.lg,
+                SpacingManager.lg,
               ),
-            );
-          }),
-        ),
+              padding: const EdgeInsets.all(SpacingManager.xs),
+              decoration: const BoxDecoration(color: ColorManager.transparent),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: List.generate(_navItems.length, (index) {
+                  final isSelected = _currentIndex == index;
+                  final item = _navItems[index];
+                  return GestureDetector(
+                    onTap: () => setState(() => _currentIndex = index),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 250),
+                      curve: Curves.easeInOut,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16.0,
+                        vertical: 10.0,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isSelected
+                            ? ColorManager.black
+                            : ColorManager.white,
+                        borderRadius: BorderRadius.circular(14),
+                        boxShadow: isSelected
+                            ? [
+                                BoxShadow(
+                                  color: ColorManager.black.withValues(
+                                    alpha: 0.15,
+                                  ),
+                                  blurRadius: 8.0,
+                                  offset: const Offset(0, 4),
+                                ),
+                              ]
+                            : null,
+                        border: isSelected
+                            ? null
+                            : Border.all(
+                                color: ColorManager.borderLight,
+                                width: 1.0,
+                              ),
+                      ),
+                      child: Center(
+                        child: Image.asset(
+                          isSelected
+                              ? item.selectedAsset
+                              : item.unselectedAsset,
+                          width: 20.0,
+                          height: 20.0,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                    ),
+                  );
+                }),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
