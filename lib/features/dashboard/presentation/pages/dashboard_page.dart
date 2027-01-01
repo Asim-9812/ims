@@ -85,10 +85,10 @@ class _DashboardPageState extends State<DashboardPage> {
             bottom: 0,
             child: Container(
               margin: const EdgeInsets.fromLTRB(
-                SpacingManager.lg,
+                SpacingManager.huge,
                 0,
-                SpacingManager.lg,
-                SpacingManager.lg,
+                SpacingManager.huge,
+                SpacingManager.huge,
               ),
               padding: const EdgeInsets.all(SpacingManager.xs),
               decoration: const BoxDecoration(color: ColorManager.transparent),
@@ -104,7 +104,7 @@ class _DashboardPageState extends State<DashboardPage> {
                       curve: Curves.easeInOut,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 16.0,
-                        vertical: 10.0,
+                        vertical: 16.0,
                       ),
                       decoration: BoxDecoration(
                         color: isSelected
