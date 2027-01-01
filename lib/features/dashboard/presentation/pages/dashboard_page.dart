@@ -80,7 +80,7 @@ class _DashboardPageState extends State<DashboardPage> {
         padding: const EdgeInsets.all(SpacingManager.xs),
         decoration: const BoxDecoration(color: ColorManager.transparent),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: List.generate(_navItems.length, (index) {
             final isSelected = _currentIndex == index;
             final item = _navItems[index];
@@ -90,12 +90,12 @@ class _DashboardPageState extends State<DashboardPage> {
                 duration: const Duration(milliseconds: 250),
                 curve: Curves.easeInOut,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: SpacingManager.xl,
-                  vertical: SpacingManager.md,
+                  horizontal: 16.0,
+                  vertical: 10.0,
                 ),
                 decoration: BoxDecoration(
                   color: isSelected ? ColorManager.black : ColorManager.white,
-                  borderRadius: RadiusManager.borderRounded,
+                  borderRadius: BorderRadius.circular(14),
                   boxShadow: isSelected
                       ? [
                           BoxShadow(
@@ -109,11 +109,13 @@ class _DashboardPageState extends State<DashboardPage> {
                       ? null
                       : Border.all(color: ColorManager.borderLight, width: 1.0),
                 ),
-                child: Image.asset(
-                  isSelected ? item.selectedAsset : item.unselectedAsset,
-                  width: DimensionManager.iconMedium,
-                  height: DimensionManager.iconMedium,
-                  fit: BoxFit.contain,
+                child: Center(
+                  child: Image.asset(
+                    isSelected ? item.selectedAsset : item.unselectedAsset,
+                    width: 20.0,
+                    height: 20.0,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
             );
