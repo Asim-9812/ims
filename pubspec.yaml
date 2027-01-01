@@ -68,7 +68,7 @@ flutter:
   assets:
     - assets/images/
     - assets/images/logo/
-    - assets/nav-assets/
+    - assets/images/nav-assets/
 
   fonts:
     - family: Archivo

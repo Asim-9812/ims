@@ -89,7 +89,10 @@ class _DashboardPageState extends State<DashboardPage> {
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
                 curve: Curves.easeInOut,
-                padding: const EdgeInsets.all(SpacingManager.md),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: SpacingManager.xl,
+                  vertical: SpacingManager.md,
+                ),
                 decoration: BoxDecoration(
                   color: isSelected ? ColorManager.black : ColorManager.white,
                   borderRadius: RadiusManager.borderRounded,
